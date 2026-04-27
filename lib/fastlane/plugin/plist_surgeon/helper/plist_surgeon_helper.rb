@@ -15,8 +15,9 @@ module Fastlane
         end
 
         set_value(plist, key, value)
-
-        File.write(path, plist.to_plist)
+        plist_content = plist.to_plist
+        File.write(path, plist_content)
+        plist
       end
 
       def self.set_value(plist, key, value)
