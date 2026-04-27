@@ -29,5 +29,15 @@ describe Fastlane::Helper::PlistSurgeonHelper do
       Fastlane::Helper::PlistSurgeonHelper.set_value(plist, 'list.0.name', 'updated')
       expect(plist['list'][0]['name']).to eq('updated')
     end
+
+    it 'parses JSON string values' do
+      plist = {}
+      json_value = '{"nested":{"key":"value"},"array":[1,2,3]}'
+      Fastlane::Helper::PlistSurgeonHelper.set_value(plist, 'config', json_value)
+      expect(plist['config']).to eq({
+        "nested" => { "key" => "value" },
+        "array" => [1, 2, 3]
+      })
+    end
   end
 end

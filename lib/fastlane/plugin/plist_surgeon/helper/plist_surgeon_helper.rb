@@ -21,6 +21,15 @@ module Fastlane
       end
 
       def self.set_value(plist, key, value)
+        if value.kind_of?(String) && value.start_with?('{', '[')
+          begin
+            require 'json'
+            value = JSON.parse(value)
+          rescue JSON::ParserError
+            # Not JSON, keep as string
+          end
+        end
+
         if key.include?('.')
           set_nested_value(plist, key, value)
         else

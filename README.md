@@ -71,6 +71,17 @@ privacy_surgeon(
 | `key`     | The key to update (supports dot notation for nested keys) | Yes      |         |
 | `value`   | The value to set                                          | Yes      |         |
 
+### Complex Values
+
+You can set complex values (Arrays or Hashes) by passing a JSON string. This is especially useful when running from the command line.
+
+```bash
+fastlane run plist_surgeon \
+  path:"Info.plist" \
+  key:"CFBundleIcons" \
+  value:'{"CFBundlePrimaryIcon":{"CFBundleIconFiles":["AppIcon"]}}'
+```
+
 ### Run tests for this plugin
 
 To run both the tests, and code style validation, run
