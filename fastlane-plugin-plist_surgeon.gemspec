@@ -5,11 +5,11 @@ require 'fastlane/plugin/plist_surgeon/version'
 Gem::Specification.new do |spec|
   spec.name          = 'fastlane-plugin-plist_surgeon'
   spec.version       = Fastlane::PlistSurgeon::VERSION
-  spec.author        = 'Connor Tumbleson'
-  spec.email         = 'connor@sourcetoad.com'
+  spec.author        = ['Sourcetoad']
+  spec.email         = 'info@sourcetoad.com'
 
   spec.summary       = 'Edit .plist, .entitlements or .xcprivacy files for any reason as part of your pipeline.'
-  # spec.homepage      = "https://github.com/<GITHUB_USERNAME>/fastlane-plugin-plist_surgeon"
+  spec.homepage      = "https://github.com/sourcetoad/fastlane-plugin-plist_surgeon"
   spec.license       = "MIT"
 
   spec.files         = Dir["lib/**/*"] + %w(README.md LICENSE)
@@ -21,4 +21,5 @@ Gem::Specification.new do |spec|
   # since this would cause a circular dependency
 
   # spec.add_dependency 'your-dependency', '~> 1.0.0'
+  spec.add_dependency('plist', '~> 3.7')
 end
