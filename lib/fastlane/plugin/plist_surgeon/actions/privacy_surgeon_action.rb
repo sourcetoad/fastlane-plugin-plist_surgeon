@@ -19,17 +19,17 @@ module Fastlane
       def self.available_options
         [
           FastlaneCore::ConfigItem.new(key: :path,
-                                       env_name: "PRIVACY_SURGEON_PATH",
+                                       env_name: "PLIST_SURGEON_PRIVACY_PATH",
                                        description: "The path to the xcprivacy file",
                                        optional: false,
                                        type: String),
           FastlaneCore::ConfigItem.new(key: :key,
-                                       env_name: "PRIVACY_SURGEON_KEY",
+                                       env_name: "PLIST_SURGEON_PRIVACY_KEY",
                                        description: "The key to update (supports dot notation for nested keys)",
                                        optional: false,
                                        type: String),
           FastlaneCore::ConfigItem.new(key: :value,
-                                       env_name: "PRIVACY_SURGEON_VALUE",
+                                       env_name: "PLIST_SURGEON_PRIVACY_VALUE",
                                        description: "The value to set",
                                        optional: false)
         ]

@@ -19,17 +19,17 @@ module Fastlane
       def self.available_options
         [
           FastlaneCore::ConfigItem.new(key: :path,
-                                       env_name: "ENTITLEMENTS_SURGEON_PATH",
+                                       env_name: "PLIST_SURGEON_ENTITLEMENTS_PATH",
                                        description: "The path to the entitlements file",
                                        optional: false,
                                        type: String),
           FastlaneCore::ConfigItem.new(key: :key,
-                                       env_name: "ENTITLEMENTS_SURGEON_KEY",
+                                       env_name: "PLIST_SURGEON_ENTITLEMENTS_KEY",
                                        description: "The key to update (supports dot notation for nested keys)",
                                        optional: false,
                                        type: String),
           FastlaneCore::ConfigItem.new(key: :value,
-                                       env_name: "ENTITLEMENTS_SURGEON_VALUE",
+                                       env_name: "PLIST_SURGEON_ENTITLEMENTS_VALUE",
                                        description: "The value to set",
                                        optional: false)
         ]
