@@ -17,7 +17,7 @@ module Fastlane
         set_value(plist, key, value)
         plist_content = plist.to_plist
         File.write(path, plist_content)
-        plist
+        "#{File.basename(path)} saved with #{key} change."
       end
 
       def self.set_value(plist, key, value)
