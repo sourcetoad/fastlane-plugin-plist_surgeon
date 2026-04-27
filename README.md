@@ -15,6 +15,62 @@ fastlane add_plugin plist_surgeon
 
 Edit .plist, .entitlements or .xcprivacy files for any reason as part of your pipeline.
 
+## Actions
+
+### plist_surgeon
+
+Edit a `.plist` file.
+
+```rb
+plist_surgeon(
+  path: "./Info.plist",
+  key: "CFBundleShortVersionString",
+  value: "1.2.3"
+)
+```
+
+| Parameter | Description                                               | Required | Default |
+|-----------|-----------------------------------------------------------|----------|---------|
+| `path`    | The path to the plist file                                | Yes      |         |
+| `key`     | The key to update (supports dot notation for nested keys) | Yes      |         |
+| `value`   | The value to set                                          | Yes      |         |
+
+### entitlements_surgeon
+
+Edit an `.entitlements` file.
+
+```rb
+entitlements_surgeon(
+  path: "./App.entitlements",
+  key: "aps-environment",
+  value: "production"
+)
+```
+
+| Parameter | Description                                               | Required | Default |
+|-----------|-----------------------------------------------------------|----------|---------|
+| `path`    | The path to the entitlements file                         | Yes      |         |
+| `key`     | The key to update (supports dot notation for nested keys) | Yes      |         |
+| `value`   | The value to set                                          | Yes      |         |
+
+### privacy_surgeon
+
+Edit an `.xcprivacy` file.
+
+```rb
+privacy_surgeon(
+  path: "./PrivacyInfo.xcprivacy",
+  key: "NSPrivacyTracking",
+  value: false
+)
+```
+
+| Parameter | Description                                               | Required | Default |
+|-----------|-----------------------------------------------------------|----------|---------|
+| `path`    | The path to the xcprivacy file                            | Yes      |         |
+| `key`     | The key to update (supports dot notation for nested keys) | Yes      |         |
+| `value`   | The value to set                                          | Yes      |         |
+
 ### Run tests for this plugin
 
 To run both the tests, and code style validation, run
