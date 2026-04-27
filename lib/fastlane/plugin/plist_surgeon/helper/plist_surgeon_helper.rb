@@ -21,24 +21,63 @@ module Fastlane
       end
 
       def self.set_value(plist, key, value)
-        if value.kind_of?(String) && value.start_with?('{', '[')
-          begin
-            require 'json'
-            value = JSON.parse(value)
-          rescue JSON::ParserError
-            # Not JSON, keep as string
-          end
-        end
+        value = parse_json_if_needed(value)
 
-        if key.include?('.')
+        if plist.kind_of?(Hash) && plist.key?(key)
+          plist[key] = value
+        elsif key.include?('.')
           set_nested_value(plist, key, value)
+        else
+          set_direct_value(plist, key, value)
+        end
+      end
+
+      def self.set_direct_value(plist, key, value)
+        if plist.kind_of?(Array)
+          plist[key.to_i] = value
         else
           plist[key] = value
         end
       end
 
+      def self.parse_json_if_needed(value)
+        if value.kind_of?(String) && value.start_with?('{', '[')
+          begin
+            require 'json'
+            return JSON.parse(value)
+          rescue JSON::ParserError
+            # Not JSON, keep as string
+          end
+        end
+        value
+      end
+
       def self.set_nested_value(plist, key, value)
-        keys = key.split('.')
+        # Attempt to find if any prefix of the key exists as a literal key
+        parts = key.split('.')
+        prefix_key = find_prefix_key(plist, parts)
+
+        if prefix_key
+          prefix, remainder = prefix_key
+          set_value(plist[prefix], remainder, value)
+        else
+          set_deep_nested_value(plist, parts, value)
+        end
+      end
+
+      def self.find_prefix_key(plist, parts)
+        return nil unless plist.kind_of?(Hash)
+
+        (parts.size - 1).downto(1) do |i|
+          prefix = parts[0...i].join('.')
+          if plist.key?(prefix)
+            return [prefix, parts[i..-1].join('.')]
+          end
+        end
+        nil
+      end
+
+      def self.set_deep_nested_value(plist, keys, value)
         last_key = keys.pop
         current = plist
         keys.each do |k|
