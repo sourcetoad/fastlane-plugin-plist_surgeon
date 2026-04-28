@@ -34,10 +34,23 @@ module Fastlane
 
       def self.set_direct_value(plist, key, value)
         if plist.kind_of?(Array)
-          plist[key.to_i] = value
+          index = find_index_for_key(plist, key)
+          plist[index] = value
         else
           plist[key] = value
         end
+      end
+
+      def self.find_index_for_key(array, key)
+        if key.start_with?('(') && key.end_with?(')')
+          search_term = key[1...-1]
+          search_key, search_value = search_term.split('=', 2)
+          if search_key && search_value
+            index = array.index { |item| item.kind_of?(Hash) && item[search_key].to_s == search_value }
+            return index if index
+          end
+        end
+        key.to_i
       end
 
       def self.parse_json_if_needed(value)
@@ -82,7 +95,8 @@ module Fastlane
         current = plist
         keys.each do |k|
           if current.kind_of?(Array)
-            current = current[k.to_i]
+            index = find_index_for_key(current, k)
+            current = current[index]
           else
             current[k] ||= {}
             current = current[k]
@@ -90,7 +104,8 @@ module Fastlane
         end
 
         if current.kind_of?(Array)
-          current[last_key.to_i] = value
+          index = find_index_for_key(current, last_key)
+          current[index] = value
         else
           current[last_key] = value
         end
