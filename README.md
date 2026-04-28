@@ -1,7 +1,7 @@
 # plist_surgeon plugin
 _The all-in-one tool to edit iOS configuration files from one plugin._
 
-[![fastlane Plugin Badge](https://rawcdn.githack.com/fastlane/fastlane/master/fastlane/assets/plugin-badge.svg)](https://rubygems.org/gems/fastlane-plugin-plist_surgeon)
+[![Gem Version](https://badge.fury.io/rb/fastlane-plugin-plist_surgeon.svg)](https://badge.fury.io/rb/fastlane-plugin-plist_surgeon)
 
 ## Getting Started
 
