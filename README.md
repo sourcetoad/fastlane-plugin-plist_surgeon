@@ -82,6 +82,40 @@ fastlane run plist_surgeon \
   value:'{"CFBundlePrimaryIcon":{"CFBundleIconFiles":["AppIcon"]}}'
 ```
 
+### Array Search Syntax
+
+When dealing with arrays of dictionaries, you can use the `(key=value)` syntax to find the correct element instead of relying on a fixed index.
+
+For example, given an `Info.plist` with:
+
+```xml
+<key>service_api_key</key>
+<array>
+  <dict>
+    <key>test</key>
+    <string>other_app</string>
+    <key>live</key>
+    <string>old_key_1</string>
+  </dict>
+  <dict>
+    <key>test</key>
+    <string>my_app</string>
+    <key>live</key>
+    <string>old_key_2</string>
+  </dict>
+</array>
+```
+
+You can update the `live` key for the dictionary where `test` is `my_app`:
+
+```rb
+plist_surgeon(
+  path: "Info.plist",
+  key: "service_api_key.(test=my_app).live",
+  value: "new_live_key"
+)
+```
+
 ### Run tests for this plugin
 
 To run both the tests, and code style validation, run

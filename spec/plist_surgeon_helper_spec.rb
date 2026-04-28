@@ -39,5 +39,23 @@ describe Fastlane::Helper::PlistSurgeonHelper do
         "array" => [1, 2, 3]
       })
     end
+
+    it 'supports searching in arrays using (key=value) syntax' do
+      plist = {
+        'items' => [
+          { 'id' => 'first', 'value' => 1 },
+          { 'id' => 'second', 'value' => 2 }
+        ]
+      }
+      Fastlane::Helper::PlistSurgeonHelper.set_value(plist, 'items.(id=second).value', 3)
+      expect(plist['items'][1]['value']).to eq(3)
+      expect(plist['items'][0]['value']).to eq(1)
+    end
+
+    it 'falls back to index if search syntax is not used or not found' do
+      plist = { 'list' => ['a', 'b'] }
+      Fastlane::Helper::PlistSurgeonHelper.set_value(plist, 'list.1', 'c')
+      expect(plist['list'][1]).to eq('c')
+    end
   end
 end
