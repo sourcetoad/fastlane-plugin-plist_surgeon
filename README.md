@@ -71,6 +71,22 @@ privacy_surgeon(
 | `key`     | The key to update (supports dot notation for nested keys) | Yes      |         |
 | `value`   | The value to set                                          | Yes      |         |
 
+### plist_surgeon_delete
+
+Delete a key from a `.plist` file.
+
+```rb
+plist_surgeon_delete(
+  path: "./Info.plist",
+  key: "CFBundleAlternateIcons"
+)
+```
+
+| Parameter | Description                                               | Required | Default |
+|-----------|-----------------------------------------------------------|----------|---------|
+| `path`    | The path to the plist file                                | Yes      |         |
+| `key`     | The key to delete (supports dot notation for nested keys) | Yes      |         |
+
 ### Complex Values
 
 You can set complex values (Arrays or Hashes) by passing a JSON string. This is especially useful when running from the command line.
