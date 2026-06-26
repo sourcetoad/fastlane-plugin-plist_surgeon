@@ -20,6 +20,22 @@ module Fastlane
         "#{File.basename(path)} saved with #{key} change."
       end
 
+      def self.delete(path, key)
+        unless File.exist?(path)
+          FastlaneCore::UI.user_error!("File not found at path: #{path}")
+        end
+
+        plist = Plist.parse_xml(path)
+        if plist.nil?
+          FastlaneCore::UI.user_error!("Failed to parse plist at path: #{path}")
+        end
+
+        delete_key(plist, key)
+        plist_content = plist.to_plist
+        File.write(path, plist_content)
+        "#{File.basename(path)} saved after deleting #{key}."
+      end
+
       def self.set_value(plist, key, value)
         value = parse_json_if_needed(value)
 
@@ -109,6 +125,65 @@ module Fastlane
         else
           current[last_key] = value
         end
+      end
+
+      def self.delete_key(plist, key)
+        if plist.kind_of?(Hash) && plist.key?(key)
+          plist.delete(key)
+        elsif key.include?('.')
+          delete_nested_value(plist, key)
+        else
+          delete_direct_value(plist, key)
+        end
+      end
+
+      def self.delete_direct_value(plist, key)
+        if plist.kind_of?(Array)
+          index = find_index_for_key(plist, key)
+          plist.delete_at(index) if index
+        else
+          plist.delete(key)
+        end
+      end
+
+      def self.delete_nested_value(plist, key)
+        parts = key.split('.')
+        prefix_key = find_prefix_key(plist, parts)
+
+        if prefix_key
+          prefix, remainder = prefix_key
+          delete_key(plist[prefix], remainder)
+        else
+          delete_deep_nested_value(plist, parts)
+        end
+      end
+
+      def self.delete_deep_nested_value(plist, keys)
+        last_key = keys.pop
+        current = navigate_to_container(plist, keys)
+
+        return unless current
+
+        if current.kind_of?(Array)
+          index = find_index_for_key(current, last_key)
+          current.delete_at(index) if index
+        elsif current.kind_of?(Hash)
+          current.delete(last_key)
+        end
+      end
+
+      def self.navigate_to_container(plist, keys)
+        current = plist
+        keys.each do |k|
+          current = if current.kind_of?(Array)
+                      index = find_index_for_key(current, k)
+                      current[index]
+                    else
+                      current[k]
+                    end
+          break unless current
+        end
+        current
       end
     end
   end

@@ -58,4 +58,38 @@ describe Fastlane::Helper::PlistSurgeonHelper do
       expect(plist['list'][1]).to eq('c')
     end
   end
+
+  describe '#delete_key' do
+    it 'deletes a top-level key' do
+      plist = { 'CFBundleAlternateIcons' => { 'ic_launcher' => {} }, 'CFBundlePrimaryIcon' => {} }
+      Fastlane::Helper::PlistSurgeonHelper.delete_key(plist, 'CFBundleAlternateIcons')
+      expect(plist.key?('CFBundleAlternateIcons')).to be false
+      expect(plist.key?('CFBundlePrimaryIcon')).to be true
+    end
+
+    it 'deletes a nested key' do
+      plist = { 'outer' => { 'inner' => 'value', 'other' => 'keep' } }
+      Fastlane::Helper::PlistSurgeonHelper.delete_key(plist, 'outer.inner')
+      expect(plist['outer'].key?('inner')).to be false
+      expect(plist['outer']['other']).to eq('keep')
+    end
+
+    it 'deletes an item from an array by index' do
+      plist = { 'list' => ['zero', 'one', 'two'] }
+      Fastlane::Helper::PlistSurgeonHelper.delete_key(plist, 'list.1')
+      expect(plist['list']).to eq(['zero', 'two'])
+    end
+
+    it 'deletes an item from an array by search' do
+      plist = {
+        'items' => [
+          { 'id' => 'first', 'value' => 1 },
+          { 'id' => 'second', 'value' => 2 }
+        ]
+      }
+      Fastlane::Helper::PlistSurgeonHelper.delete_key(plist, 'items.(id=second)')
+      expect(plist['items'].size).to eq(1)
+      expect(plist['items'][0]['id']).to eq('first')
+    end
+  end
 end
